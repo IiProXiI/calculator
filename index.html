@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>حاسبة التكلفة الشاملة لزيت الشعر</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f7f4;--card:#fff;--ink:#1b2a24;--mute:#66736c;--line:#dde3de;--accent:#1f5c47;--good:#1f7a4d;--bad:#b3392f;--soft:#eaf1ec}
+:root:not([data-theme="light"]){color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121816;--card:#1a2420;--ink:#e8efeb;--mute:#93a39a;--line:#2b3832;--accent:#5fbf94;--good:#62c78e;--bad:#ef7d72;--soft:#20302a}}
+:root[data-theme="dark"]{--bg:#121816;--card:#1a2420;--ink:#e8efeb;--mute:#93a39a;--line:#2b3832;--accent:#5fbf94;--good:#62c78e;--bad:#ef7d72;--soft:#20302a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.7}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 20px;font-size:.95rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+h2{font-size:1.1rem;margin:0 0 4px}
+.hint{color:var(--mute);font-size:.85rem;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:.88rem;color:var(--mute)}
+input,select{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:2px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 130px 84px;gap:8px;align-items:end;margin-bottom:10px}
+.row.p{grid-template-columns:1fr 130px}
+.row .nm{padding-bottom:10px;font-size:.95rem}
+.sub-t{display:flex;justify-content:space-between;background:var(--soft);border-radius:8px;padding:8px 12px;font-size:.9rem;margin-top:6px}
+.res{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.res:last-child{border-bottom:0}
+.res b,.sub-t b{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:plaintext}
+.big{background:var(--soft);border-radius:10px;padding:14px;margin-bottom:12px}
+.big .v{font-size:1.8rem;font-weight:700;color:var(--accent);direction:ltr;text-align:right}
+.big .l{color:var(--mute);font-size:.88rem}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:4px 0 8px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+button{font:inherit;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.note{color:var(--mute);font-size:.82rem;margin-top:14px}
+.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}.tabs button{flex:1;min-width:100px}.tabs button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.prow{display:grid;grid-template-columns:1.2fr .7fr 1fr 1fr auto;gap:8px;align-items:end;margin-bottom:12px}.amt{padding-bottom:10px;font-size:.88rem}
+.box{border:1px dashed var(--line);border-radius:10px;padding:12px;margin-top:12px;font-size:.9rem}.box p{margin:4px 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.q{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);font-size:.75rem;font-weight:700;margin-inline-start:6px;cursor:pointer;vertical-align:middle;user-select:none;line-height:1}
+.q:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tip{position:absolute;z-index:20;top:1.8em;inset-inline-start:0;width:min(280px,80vw);background:var(--ink);color:var(--bg);padding:10px 12px;border-radius:8px;font-size:.85rem;line-height:1.7;box-shadow:0 4px 14px rgba(0,0,0,.25);text-align:right;font-weight:400}
+.tip[hidden]{display:none}
+@media (max-width:520px){.prow{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr}.row .nm{grid-column:1/-1;padding-bottom:0}.row.p{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>حاسبة التكلفة الشاملة لزيت الشعر</h1>
+<p class="sub">من المصنع في إندونيسيا، إلى الشحن والمخزن، ثم المتجر، ثم باب العميل.</p>
+<nav class="tabs" id="tabs"><button type="button" data-t="quick" class="on">حساب سريع</button><button type="button" data-t="full">التكلفة الشاملة</button><button type="button" data-t="part">الشركاء</button><button type="button" data-t="acct">المحاسبة</button></nav>
+<div class="tab" id="t-quick">
+<section>
+<h2>حساب سريع: اشتريت وبعت</h2>
+<p class="hint">اكتب سعر العبوة من المصنع وعدد العبوات وشوف كم تطلع بعد البيع. سعر الصرف والضريبة تؤخذ من تبويب التكلفة الشاملة.</p>
+<div class="grid">
+<label>سعر العبوة من المصنع<input id="qp" type="number" inputmode="decimal" value="25000"></label>
+<label>عملة سعر المصنع<select id="qc"><option value="IDR">روبية</option><option value="SAR">ريال</option></select></label>
+<label>عدد العبوات المشتراة<input id="qn" type="number" inputmode="numeric" value="1000"></label>
+<label>النسبة المباعة من الكمية (%)<input id="qs" type="number" inputmode="decimal" value="90"></label>
+<label>سعر البيع للعميل شامل الضريبة (ريال)<input id="qv" type="number" inputmode="decimal" value="69"></label>
+<label>تكاليف إضافية على العبوة: شحن وجمارك وتخزين وتوصيل (ريال)<input id="qe" type="number" inputmode="decimal" value="10"></label>
+<label>عمولة المتجر والدفع (% من سعر البيع)<input id="qf" type="number" inputmode="decimal" value="3"></label>
+</div>
+<p class="hint" style="margin-top:10px">التوصيل لطلب فيه عبوة واحدة قد يكلف 15 إلى 25 ريال، فاعتمد على عروض الأسعار الفعلية، ولا تترك الرقم تقديرياً.</p>
+<div id="qres"></div>
+</section>
+</div>
+<div class="tab" id="t-part" hidden>
+<section>
+<h2>توزيع الأرباح بين الشركاء</h2>
+<p class="hint">السجل التجاري باسم أخوك، فالأفضل توثّقون حصص الجميع في اتفاقية شراكة مكتوبة قبل ما تبدأون.</p>
+<label>الربح المراد توزيعه (ريال)<input id="pp" type="number" inputmode="decimal"></label>
+<div class="btns"><button id="pq" type="button">خذ الربح من الحساب السريع</button><button id="pf" type="button">خذ الربح من التكلفة الشاملة</button></div>
+<div id="plist"></div>
+<button id="padd" type="button">+ إضافة شريك</button>
+<div class="sub-t"><span>مجموع النسب</span><b id="psum">0</b></div>
+<div class="sub-t"><span>مجموع رأس المال المدفوع</span><b id="pcap">0</b></div>
+<p class="hint" id="pwarn" style="margin-top:8px"></p>
+</section>
+</div>
+<div class="tab" id="t-acct" hidden>
+<section>
+<h2>القوائم المحاسبية</h2>
+<p class="hint">تُبنى من أرقام التكلفة الشاملة ورأس مال الشركاء. القاعدة: الأصول = الخصوم + حقوق الملكية.</p>
+<div class="grid">
+<label>قروض (ريال)<input id="al" type="number" inputmode="decimal" value="0"></label>
+<label>مبالغ مستحقة للمصنع لم تُسدَّد (ريال)<input id="ap" type="number" inputmode="decimal" value="0"></label>
+<label>أصول ثابتة: معدات وموقع وتصاميم (ريال)<input id="aa" type="number" inputmode="decimal" value="2000"></label>
+<label>النسبة المباعة من الدفعة (%)<input id="as" type="number" inputmode="decimal" value="90"></label>
+<label>مخصص زكاة أو ضريبة (% من الربح)، يحدده المحاسب<input id="at" type="number" inputmode="decimal" value="0"></label>
+</div>
+<p class="hint" id="awarn" style="margin-top:10px"></p>
+</section>
+<section><h2>الميزانية الافتتاحية (بعد شراء الدفعة)</h2><div id="a1"></div></section>
+<section><h2>قائمة الدخل بعد البيع</h2><div id="a2"></div></section>
+<section><h2>الميزانية بعد البيع</h2><div id="a3"></div></section>
+<section>
+<h2>معلومات واقعية قبل التنفيذ</h2>
+<div class="box"><p><b>رأس المال:</b> المال الذي يضعه الشركاء في الشركة، وهو حق ملكية وليس ديناً. الأصول ما تملكه الشركة (نقد، مخزون، معدات)، والخصوم ما عليها (قروض، مستحقات).</p></div>
+<div class="box"><p><b>الشركة في إندونيسيا:</b> الشركة المملوكة لأجانب (PT PMA) يلزمها رأس مال مدفوع لا يقل عن 2.5 مليار روبية، وخطة استثمار أكبر من 10 مليار لكل نشاط. وإقامة المستثمر تتطلب حصة شخصية لا تقل عن 10 مليار. اسألوا مستشاراً قانونياً في إندونيسيا عن أنسب هيكل.</p></div>
+<div class="box"><p><b>في السعودية:</b> زيوت الشعر التجميلية تحتاج شهادة مطابقة من هيئة الغذاء والدواء (SFDA) قبل الشحن، وبدونها تُمنع الشحنة من الدخول. الجمارك تتراوح غالباً بين 5% و12% من قيمة البضاعة مع الشحن والتأمين، وضريبة الاستيراد 15% تُسترد غالباً إذا كان السجل مسجلاً في ضريبة القيمة المضافة. تأكدوا من كل ذلك مع المخلص الجمركي ومحاسب مرخّص.</p></div>
+</section>
+</div>
+
+
+<div class="tab" id="t-full" hidden>
+<section>
+<h2>الإعدادات العامة</h2>
+<p class="hint">سعر الصرف يتغير، حدّثه من البنك وقت الدفع.</p>
+<div class="grid">
+<label>كم روبية إندونيسية = 1 ريال<input id="fx" type="number" inputmode="decimal" value="4650"></label>
+<label>عدد العبوات في الدفعة<input id="units" type="number" inputmode="numeric" value="1000"></label>
+<label>هامش الربح المستهدف (% من سعر البيع قبل الضريبة)<input id="margin" type="number" inputmode="decimal" value="30"></label>
+<label>ضريبة القيمة المضافة (%)<input id="vat" type="number" inputmode="decimal" value="15"></label>
+</div>
+</section>
+
+<div id="stages"></div>
+
+<section>
+<h2>النتيجة</h2>
+<div id="brk"></div>
+<div class="big"><div class="l">إجمالي تكلفة العبوة حتى باب العميل</div><div class="v" id="unitCost">0</div></div>
+<div class="big"><div class="l">سعر البيع المقترح للعميل (شامل الضريبة)</div><div class="v" id="priceVat">0</div></div>
+<div class="res"><span>سعر البيع قبل الضريبة</span><b id="price">0</b></div>
+<div class="res"><span>عمولة المتجر والدفع على العبوة</span><b id="fees">0</b></div>
+<div class="res"><span>ربح العبوة الواحدة</span><b id="uProfit">0</b></div>
+<div class="res"><span>ربح الدفعة كاملة إذا بيعت كلها</span><b id="bProfit">0</b></div>
+<div class="res"><span>إجمالي ما يُدفع قبل البيع (المراحل 1 إلى 4)</span><b id="upfront">0</b></div>
+<div class="res"><span>عدد العبوات اللازم بيعها لتغطية ذلك</span><b id="be">0</b></div>
+</section>
+
+<section>
+<h2>جرّب سعراً من عندك</h2>
+<p class="hint">اكتب سعر البيع قبل الضريبة وشوف الربح الفعلي.</p>
+<label>سعر البيع للعبوة قبل الضريبة (ريال)<input id="myPrice" type="number" inputmode="decimal" placeholder="مثال: 60"></label>
+<div class="res"><span>ربح العبوة</span><b id="myProfit">-</b></div>
+<div class="res"><span>هامش الربح الفعلي</span><b id="myMargin">-</b></div>
+<div class="res"><span>السعر شامل الضريبة</span><b id="myVat">-</b></div>
+</section>
+
+<button id="reset" type="button">إعادة الأرقام للقيم الافتراضية</button>
+<p class="note">الأرقام الافتراضية أمثلة فقط، استبدلوها بأرقامكم الحقيقية. الأداة تساعدكم على التخطيط والتسعير، لكنها ليست دفاتر محاسبية رسمية. قبل تقديم أي إقرار ضريبي أو زكوي أو اتخاذ قرار مالي كبير، اعرضوا الأرقام على محاسب مرخّص. نسبة الجمارك والرسوم تختلف حسب المنتج، فاسألوا المخلص الجمركي. الحفظ تلقائي في متصفحك أنت فقط.</p>
+</div>
+</main>
+<script>
+const S=[
+{n:"1. المصنع في إندونيسيا",t:"b",it:[["مواد خام (زيوت وإضافات)",30000000,"IDR"],["عبوات وأغطية",8000000,"IDR"],["علب وملصقات وطباعة",5000000,"IDR"],["عمالة وتعبئة",4000000,"IDR"],["نقل من المصنع إلى الميناء وإجراءات التصدير",3000000,"IDR"]]},
+{n:"2. الشحن الدولي والجمارك",t:"b",it:[["شحن بحري أو جوي",3500,"SAR"],["تأمين الشحنة",300,"SAR"],["تخليص جمركي ورسوم ميناء",1200,"SAR"],["تسجيل المنتج والتصاريح",1500,"SAR"]],pct:["جمارك على قيمة البضاعة مع الشحن والتأمين (5% إلى 12% حسب الصنف، اسأل المخلص) (%)",5]},
+{n:"3. المخزن في السعودية",t:"b",it:[["نقل من الميناء إلى المخزن",600,"SAR"],["إيجار المخزن (لكل الفترة)",1500,"SAR"],["عمالة مخزن وتغليف",800,"SAR"],["مصاريف أخرى",200,"SAR"]]},
+{n:"4. المتجر والتسويق",t:"b",it:[["إعلانات وتسويق للدفعة",3000,"SAR"],["تصوير ومحتوى",800,"SAR"],["اشتراك المتجر وأدواته (لكل الفترة)",600,"SAR"]],pct:["عمولة المنصة (% من سعر البيع شامل الضريبة)",0],pct2:["رسوم بوابة الدفع (% من سعر البيع شامل الضريبة)",2.5]},
+{n:"5. التوصيل للعميل (لكل طلب)",t:"o",it:[["تكلفة شركة الشحن للطلب",20,"SAR"],["تغليف الطلب",3,"SAR"],["رسوم توصيل يدفعها العميل",0,"SAR"]],pct:["نسبة الطلبات المرتجعة (%)",5],qty:["عدد العبوات في الطلب الواحد",1]}
+];
+const KEY="hairoil-full-v1";
+const $=id=>document.getElementById(id);
+const ids=["fx","units","margin","vat","myPrice"];
+const box=$("stages");
+function mk(lbl,id,val,cls){const d=document.createElement("div");d.className="row p";const n=document.createElement("div");n.className="nm";n.textContent=lbl;const l=document.createElement("label");l.textContent="القيمة";const i=document.createElement("input");i.type="number";i.inputMode="decimal";i.id=id;i.value=val;l.appendChild(i);d.append(n,l);ids.push(id);return d}
+S.forEach((s,si)=>{
+  const sec=document.createElement("section");const h=document.createElement("h2");h.textContent=s.n;sec.appendChild(h);
+  const p=document.createElement("p");p.className="hint";p.textContent=s.t==="b"?"اكتب إجمالي كل بند للدفعة كاملة واختر العملة.":"هذي أرقام الطلب الواحد، بالريال.";sec.appendChild(p);
+  s.it.forEach((it,i)=>{
+    const d=document.createElement("div");d.className="row";
+    const n=document.createElement("div");n.className="nm";n.textContent=it[0];
+    const a=document.createElement("label");a.textContent="المبلغ";
+    const inp=document.createElement("input");inp.type="number";inp.inputMode="decimal";inp.id=`a${si}_${i}`;inp.value=it[1];a.appendChild(inp);
+    d.append(n,a);ids.push(inp.id);
+    const c=document.createElement("label");c.textContent="العملة";
+    const sel=document.createElement("select");sel.id=`c${si}_${i}`;
+    (s.t==="b"?[["IDR","روبية"],["SAR","ريال"]]:[["SAR","ريال"]]).forEach(o=>{const op=document.createElement("option");op.value=o[0];op.textContent=o[1];if(o[0]===it[2])op.selected=true;sel.appendChild(op)});
+    c.appendChild(sel);d.appendChild(c);ids.push(sel.id);sec.appendChild(d);
+  });
+  if(s.pct)sec.appendChild(mk(s.pct[0],`p${si}`,s.pct[1]));
+  if(s.pct2)sec.appendChild(mk(s.pct2[0],`q${si}`,s.pct2[1]));
+  if(s.qty)sec.appendChild(mk(s.qty[0],`n${si}`,s.qty[1]));
+  const st=document.createElement("div");st.className="sub-t";st.innerHTML="<span></span><b id='st"+si+"'>0</b>";st.firstChild.textContent=s.t==="b"?"مجموع المرحلة للدفعة":"صافي تكلفة التوصيل على العبوة";sec.appendChild(st);
+  box.appendChild(sec);
+});
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:0};
+const f=(v,d=2)=>isFinite(v)?v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}):"-";
+const sar=v=>f(v)+" ر.س";
+function calc(){
+  const fx=num("fx")||1,units=num("units"),m=num("margin")/100,vat=num("vat")/100;
+  const tot=[0,0,0,0];
+  for(let s=0;s<4;s++)S[s].it.forEach((_,i)=>{const a=num(`a${s}_${i}`);tot[s]+=$(`c${s}_${i}`).value==="IDR"?a/fx:a});
+  const customs=(tot[0]+num("a1_0")*0+ (()=>{let x=0;[0,1].forEach(i=>{const a=num(`a1_${i}`);x+=$(`c1_${i}`).value==="IDR"?a/fx:a});return x})())*num("p1")/100;
+  tot[1]+=customs;
+  const items=Math.max(num("n4"),1);
+  const ship=num("a4_0")+num("a4_1"),paid=num("a4_2"),ret=num("p4")/100;
+  const deliv=(ship-paid+ret*ship)/items;
+  const up=units>0?units:1;
+  const pu=tot.map(x=>x/up);
+  const fixedU=pu[0]+pu[1]+pu[2]+pu[3];
+  const unitCost=fixedU+deliv;
+  const feeRate=(num("p3")+num("q3"))/100;
+  const denom=1-feeRate*(1+vat)-m;
+  const price=denom>0?unitCost/denom:0;
+  const fees=price*(1+vat)*feeRate;
+  const profit=price-unitCost-fees;
+  for(let s=0;s<4;s++)$("st"+s).textContent=sar(tot[s]);
+  $("st4").textContent=sar(deliv);
+  const names=["المصنع","الشحن والجمارك","المخزن","المتجر والتسويق","التوصيل للعميل"],vals=[...pu,deliv],totU=unitCost||1;
+  const b=$("brk");b.textContent="";
+  vals.forEach((v,i)=>{const r=document.createElement("div");r.className="res";r.style.borderBottom="0";r.style.paddingBottom="0";const a=document.createElement("span");a.textContent=names[i];addTip(a,STG[i]);const c=document.createElement("b");c.textContent=sar(v)+" ("+f(v/totU*100,0)+"%)";r.append(a,c);const br=document.createElement("div");br.className="bar";const ii=document.createElement("i");ii.style.width=Math.max(0,v/totU*100)+"%";br.appendChild(ii);b.append(r,br)});
+  window.CALC={units,price,tot,deliv,fees,profit};
+  $("unitCost").textContent=sar(unitCost);
+  $("priceVat").textContent=sar(price*(1+vat));
+  $("price").textContent=sar(price);
+  $("fees").textContent=sar(fees);
+  $("uProfit").textContent=sar(profit);
+  $("bProfit").textContent=sar(profit*units);
+  const up4=tot[0]+tot[1]+tot[2]+tot[3];
+  $("upfront").textContent=sar(up4);
+  const contrib=price-deliv-fees;
+  $("be").textContent=contrib>0?f(Math.ceil(up4/contrib),0)+" عبوة":"-";
+  if($("myPrice").value!==""){
+    const mp=num("myPrice"),mf=mp*(1+vat)*feeRate,p=mp-unitCost-mf;
+    $("myProfit").textContent=sar(p);$("myProfit").className=p>=0?"pos":"neg";
+    $("myMargin").textContent=mp>0?f(p/mp*100,1)+" %":"-";$("myMargin").className=p>=0?"pos":"neg";
+    $("myVat").textContent=sar(mp*(1+vat));
+  }else{["myProfit","myMargin","myVat"].forEach(k=>{$(k).textContent="-";$(k).className=""})}
+}
+ids.push("qp","qc","qn","qs","qv","qe","qf","pp","al","ap","aa","as","at");
+const rowsInto=(id,a)=>{const b=$(id);b.textContent="";a.forEach(([l,v,c])=>{const r=document.createElement("div");r.className="res";const s=document.createElement("span");s.textContent=l;if(RT[l])addTip(s,RT[l]);const x=document.createElement("b");x.textContent=v;if(c)x.className=c;r.append(s,x);b.appendChild(r)})};
+document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(t=>t.hidden=t.id!=="t-"+b.dataset.t);document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));calc()}));
+function quick(){
+ const fx=num("fx")||1,n=num("qn"),s=Math.min(num("qs"),100)/100,vat=num("vat")/100,pv=num("qv"),fee=num("qf")/100;
+ const fac=$("qc").value==="IDR"?num("qp")/fx:num("qp"),c=fac+num("qe"),sold=n*s;
+ const rev=sold*pv/(1+vat),vt=sold*pv-rev,fees=sold*pv*fee,cogs=sold*c,profit=rev-fees-cogs;
+ const cash=rev-fees-n*c,inv=(n-sold)*c,k=1/(1+vat)-fee,be=sold>0&&k>0?n*c/(sold*k):0;
+ window.QP={profit};
+ rowsInto("qres",[["سعر العبوة من المصنع بالريال",sar(fac)],["إجمالي الشراء من المصنع",sar(n*fac)],["إجمالي التكلفة لكل الكمية بعد الشحن والجمارك والتوصيل",sar(n*c)],["عدد العبوات المباعة",f(sold,0)],["المبيعات شاملة الضريبة",sar(sold*pv)],["ضريبة القيمة المضافة المحصّلة (تُسدَّد للهيئة وليست ربحاً)",sar(vt)],["المبيعات الصافية قبل الضريبة",sar(rev)],["عمولة المتجر والدفع",sar(fees)],["تكلفة العبوات المباعة",sar(cogs)],["صافي الربح على المباع",sar(profit),profit>=0?"pos":"neg"],["قيمة المخزون غير المباع بتكلفته",sar(inv)],["صافي النقد حتى الآن بعد دفع تكلفة كل الكمية",sar(cash),cash>=0?"pos":"neg"],["عائد الربح على التكلفة",n*c>0?f(profit/(n*c)*100,1)+" %":"-"],["أقل سعر بيع شامل الضريبة تتعادلون عنده",sar(be)]]);
+}
+const PK="hairoil-partners-v1";
+let P=[{n:"الشريك 1",p:40,c:20000},{n:"الشريك 2",p:30,c:10000},{n:"الشريك 3",p:30,c:10000}];
+try{const s=localStorage.getItem(PK);if(s){const a=JSON.parse(s);if(Array.isArray(a)&&a.length)P=a.map(x=>({n:String(x.n||""),p:+x.p||0,c:+x.c||0}))}}catch(e){}
+function saveP(){try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}}
+function drawP(){const L=$("plist");L.textContent="";P.forEach((x,i)=>{const d=document.createElement("div");d.className="prow";
+ const mk2=(lab,val,type,fn)=>{const l=document.createElement("label");l.textContent=lab;const inp=document.createElement("input");inp.type=type;if(type==="number")inp.inputMode="decimal";inp.value=val;inp.addEventListener("input",()=>{fn(inp.value);saveP();calc()});l.appendChild(inp);return l};
+ d.append(mk2("الاسم",x.n,"text",v=>x.n=v),mk2("الحصة %",x.p,"number",v=>x.p=parseFloat(v)||0),mk2("رأس المال المدفوع (ريال)",x.c,"number",v=>x.c=parseFloat(v)||0));
+ const a=document.createElement("div");a.className="amt";a.id="pa"+i;d.appendChild(a);
+ const r=document.createElement("button");r.type="button";r.textContent="حذف";r.addEventListener("click",()=>{P.splice(i,1);drawP();saveP();calc()});d.appendChild(r);L.appendChild(d)})}
+function partners(){const profit=num("pp"),sum=P.reduce((a,x)=>a+x.p,0);
+ P.forEach((x,i)=>{const e=$("pa"+i);if(e)e.textContent="نصيبه: "+sar(profit*x.p/100)});
+ $("psum").textContent=f(sum,1)+" %";
+ $("pwarn").textContent=Math.abs(sum-100)<0.01?"":"مجموع النسب لازم يكون 100%، الحين "+(sum>100?"زايد":"ناقص")+" بمقدار "+f(Math.abs(sum-100),1)+"%.";
+ $("pcap").textContent=sar(P.reduce((a,x)=>a+x.c,0))}
+$("padd").addEventListener("click",()=>{P.push({n:"شريك جديد",p:0,c:0});drawP();saveP();calc()});
+$("pq").addEventListener("click",()=>{if(window.QP){$("pp").value=window.QP.profit.toFixed(2);save();calc()}});
+$("pf").addEventListener("click",()=>{if(window.CALC){$("pp").value=(window.CALC.profit*window.CALC.units).toFixed(2);save();calc()}});
+drawP();
+function acct(){const C=window.CALC;if(!C)return;
+ const units=C.units,s=Math.min(num("as"),100)/100,sold=units*s;
+ const inv0=C.tot[0]+C.tot[1]+C.tot[2],uc=units>0?inv0/units:0;
+ const cap=P.reduce((a,x)=>a+x.c,0),loan=num("al"),pay=num("ap"),fix=num("aa");
+ const cash0=cap+loan+pay-inv0-fix;
+ const rev=sold*C.price,cogs=sold*uc,gp=rev-cogs,opex=C.tot[3]+sold*C.deliv+sold*C.fees,nib=gp-opex,tax=Math.max(0,nib)*num("at")/100,ni=nib-tax;
+ const cash1=cash0+rev-opex,inv1=inv0-cogs,A1=cash1+inv1+fix,L1=loan+pay+tax,E1=cap+ni;
+ $("awarn").textContent=cash0<0?"تنبيه: رأس المال مع القروض لا يغطي المخزون والأصول، وينقصكم "+sar(-cash0)+". زيدوا رأس المال أو غيّروا الأرقام.":"";
+ rowsInto("a1",[["النقد والبنك",sar(cash0),cash0>=0?"":"neg"],["المخزون (تكلفة المصنع والشحن والجمارك والمخزن)",sar(inv0)],["أصول ثابتة",sar(fix)],["إجمالي الأصول",sar(cash0+inv0+fix)],["مستحقات المصنع",sar(pay)],["قروض",sar(loan)],["رأس المال",sar(cap)],["إجمالي الخصوم وحقوق الملكية",sar(pay+loan+cap)]]);
+ rowsInto("a2",[["الإيرادات (قبل الضريبة)",sar(rev)],["تكلفة البضاعة المباعة",sar(cogs)],["مجمل الربح",sar(gp)],["مصاريف التسويق والمتجر",sar(C.tot[3])],["توصيل وعمولات الدفع للمباع",sar(sold*(C.deliv+C.fees))],["الربح قبل الزكاة والضريبة",sar(nib),nib>=0?"pos":"neg"],["مخصص الزكاة والضريبة",sar(tax)],["صافي الربح",sar(ni),ni>=0?"pos":"neg"]]);
+ rowsInto("a3",[["النقد والبنك",sar(cash1)],["المخزون المتبقي",sar(inv1)],["أصول ثابتة",sar(fix)],["إجمالي الأصول",sar(A1)],["مستحقات المصنع وقروض",sar(pay+loan)],["مخصص الزكاة والضريبة",sar(tax)],["رأس المال",sar(cap)],["أرباح الدفعة",sar(ni)],["إجمالي الخصوم وحقوق الملكية",sar(L1+E1)],["التوازن",Math.abs(A1-L1-E1)<0.5?"متوازنة":"غير متوازنة",Math.abs(A1-L1-E1)<0.5?"pos":"neg"]])}
+const _c=calc;calc=function(){_c();quick();partners();acct()};
+const CUR="بأي عملة جاتك الفاتورة. المصنع غالباً يحاسبك بالروبية، والشحن والمخزن والتوصيل بالريال. اختر نفس عملة الفاتورة اللي عندك.";
+const TIPS={
+fx:"كم روبية إندونيسية تساوي ريال واحد. المصنع يحاسبك بالروبية وأنت تبيع بالريال، فهذا الرقم يحوّل بينهم. يتغير كل يوم، فشوفه من البنك أو تطبيق تحويل وقت ما تدفع. مثال: 4650 يعني كل 1 ريال = 4650 روبية.",
+units:"كم عبوة بتشتري من المصنع في الطلب الواحد. التكاليف اللي تكتبها تحت هي للدفعة كلها، والأداة تقسمها على هذا العدد عشان تعرف كم تكلفك العبوة الواحدة.",
+margin:"نسبة الربح اللي تبغاها من سعر البيع. مثلاً 30% معناها من كل 100 ريال تبيعها (قبل الضريبة) يبقى لك 30 ريال ربح بعد ما تدفع كل التكاليف. الأداة تحسب لك السعر المناسب على هذا الأساس.",
+vat:"ضريبة القيمة المضافة في السعودية، وهي حالياً 15%. العميل يدفعها فوق سعر المنتج وأنتم تسلمونها للهيئة، يعني هي مو ربح لكم.",
+a0_0:"ثمن الزيوت والمواد اللي يتصنع منها الزيت. اسأل المصنع كم تكلفك كلها للدفعة كاملة.",
+a0_1:"ثمن القوارير والأغطية والمضخات لكل الدفعة.",
+a0_2:"ثمن العلب والملصقات والطباعة عليها (اسم المنتج والمكونات والبيانات بالعربي).",
+a0_3:"أجرة العمال اللي يعبّون الزيت ويغلفونه في المصنع، إذا المصنع يحسبها لك لوحدها.",
+a0_4:"تكلفة نقل البضاعة من المصنع إلى ميناء إندونيسيا، مع معاملات التصدير هناك.",
+a1_0:"أجرة نقل الشحنة من إندونيسيا إلى السعودية. البحري أرخص وأبطأ، والجوي أسرع وأغلى. خذ عرض سعر من شركة شحن.",
+a1_1:"تأمين على الشحنة، لو انكسرت أو ضاعت تعوضك الشركة. غالباً مبلغ صغير بالنسبة لقيمة البضاعة.",
+a1_2:"أجرة المخلص الجمركي اللي يخلص أوراق شحنتك في الميناء، مع رسوم الميناء نفسها.",
+a1_3:"تكلفة تسجيل المنتج عند هيئة الغذاء والدواء والحصول على شهادة المطابقة. بدونها الشحنة ما تدخل السعودية.",
+p1:"الجمارك هي ضريبة تدفعها للدولة على البضاعة المستوردة، وتُحسب على قيمة البضاعة مع الشحن والتأمين. غالباً بين 5% و12%، فاسأل المخلص عن نسبة الزيوت بالضبط.",
+a2_0:"أجرة نقل البضاعة من ميناء السعودية إلى مخزنكم.",
+a2_1:"إيجار المخزن عن كل المدة اللي بتبقى فيها البضاعة عندكم.",
+a2_2:"أجرة اللي يرتبون البضاعة ويجهزون الطلبات للتوصيل.",
+a2_3:"أي مصاريف ثانية للمخزن ما ذكرناها، مثل الكهرباء أو التأمين.",
+a3_0:"فلوس الإعلانات (سناب وتيك توك وانستقرام والمؤثرين) خلال فترة بيع هذي الدفعة.",
+a3_1:"تصوير المنتج وكتابة المحتوى اللي تنزلونه في المتجر والإعلانات.",
+a3_2:"اشتراك المتجر الإلكتروني وأدواته (مثل سلة أو زد) عن كل المدة.",
+p3:"المنصة اللي تبيع عليها تاخذ نسبة من كل طلب. لو متجرك خاص بدون منصة، اكتب صفر.",
+q3:"الشركة اللي تستقبل الدفع (مدى وفيزا وأبل باي) تاخذ نسبة صغيرة من كل عملية دفع. هذي نسبتها.",
+a4_0:"كم تدفع لشركة التوصيل عشان توصل طلب واحد للعميل.",
+a4_1:"ثمن الكرتون والتغليف للطلب الواحد.",
+a4_2:"لو تاخذ من العميل رسوم توصيل اكتبها، وتنخصم من تكلفتكم. لو التوصيل مجاني للعميل اكتب صفر.",
+p4:"نسبة الطلبات اللي يرجعها العميل. كل طلب يرجع يكلفك أجرة التوصيل والتغليف بدون ما تبيع، فالأداة تحسبها خسارة.",
+n4:"كم عبوة غالباً في الطلب الواحد. كل ما زاد العدد قلّت تكلفة التوصيل على كل عبوة.",
+myPrice:"اكتب سعر تفكر تبيع به، قبل الضريبة، وشوف هل يربحك أو يخسرك.",
+qp:"سعر القارورة الواحدة اللي يعطيك إياها المصنع.",
+qc:"بأي عملة مكتوب سعر المصنع، روبية أو ريال.",
+qn:"كم عبوة اشتريت من المصنع.",
+qs:"كم نسبة اللي بعتها من الكمية. مو دايماً تنباع كلها، مثلاً 90% يعني بعت 900 عبوة من 1000 وبقت 100 في المخزن.",
+qv:"السعر اللي يدفعه العميل، يشمل ضريبة 15%. يعني نفس الرقم اللي تكتبه في المتجر.",
+qe:"كل المصاريف الثانية على العبوة الواحدة غير سعرها في المصنع: شحن وجمارك وتخزين وتوصيل. هذا رقم تقديري فلا تقلله، لأن لو قللته يطلع الربح أكبر من الحقيقة.",
+qf:"النسبة اللي تاخذها المنصة وبوابة الدفع من كل بيعة، مثلاً 3%.",
+pp:"المبلغ اللي بتوزعونه بين الشركاء. اكتبه بيدك، أو اضغط زر يسحبه من الحساب السريع أو الشامل.",
+al:"فلوس اقترضتوها من بنك أو شخص وعليكم ترجعونها.",
+ap:"المبلغ اللي لسا ما سددتوه للمصنع من ثمن البضاعة، يعني دين عليكم.",
+aa:"أشياء بتستخدمونها مدة طويلة وما هي للبيع: معدات، تصميم المتجر، كمبيوتر، وغيرها.",
+as:"كم نسبة الدفعة اللي انباعت. الباقي يظل في المخزن ويحسب كمخزون.",
+at:"نسبة تحجزونها من الربح للزكاة أو الضريبة. خلها صفر لين يحددها لك محاسب مرخّص."};
+const PT={"الاسم":"اسم الشريك، للتمييز فقط.","الحصة %":"نسبة الشريك من الأرباح. مجموع نسب كل الشركاء لازم يكون 100%.","رأس المال":"المبلغ اللي حطه الشريك فعلياً في الشركة. يدخل في حساب رأس المال بتبويب المحاسبة."};
+let openTip=null;
+function closeTips(){document.querySelectorAll(".tip").forEach(t=>{t.hidden=true;t.dataset.pin=""})}
+function addTip(host,txt){if(!host||host.querySelector(".q"))return;host.style.position="relative";
+ const b=document.createElement("span");b.className="q";b.textContent="؟";b.tabIndex=0;b.setAttribute("role","button");b.setAttribute("aria-label","شرح");
+ const t=document.createElement("span");t.className="tip";t.setAttribute("role","tooltip");t.textContent=txt;t.hidden=true;
+ const inp=host.querySelector("input,select");if(inp&&inp.parentNode===host)host.insertBefore(b,inp);else host.appendChild(b);b.after(t);
+ const toggle=e=>{e.preventDefault();e.stopPropagation();const open=!t.hidden&&t.dataset.pin==="1";closeTips();if(!open){t.hidden=false;t.dataset.pin="1"}};
+ b.addEventListener("click",toggle);
+ b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")toggle(e)});
+ b.addEventListener("mouseenter",()=>{if(t.hidden)t.hidden=false});
+ b.addEventListener("mouseleave",()=>{if(t.dataset.pin!=="1")t.hidden=true});}
+document.addEventListener("click",closeTips);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTips()});
+Object.keys(TIPS).forEach(id=>{const el=$(id);if(!el)return;const row=el.closest(".row");addTip(row?row.querySelector(".nm"):el.closest("label"),TIPS[id])});
+S.forEach((_,si)=>{for(let i=0;i<9;i++){const el=$("c"+si+"_"+i);if(el)addTip(el.closest("label"),CUR)}});
+const _dp=drawP;drawP=function(){_dp();document.querySelectorAll("#plist label").forEach(l=>{const k=Object.keys(PT).find(x=>l.firstChild.textContent.indexOf(x)===0);if(k)addTip(l,PT[k])})};
+drawP();
+const STG=["كم راح من تكلفة العبوة للمصنع نفسه، يعني ثمن الزيت والقارورة والتعبئة.","كم راح من التكلفة على نقل البضاعة من إندونيسيا للسعودية، مع الجمارك والتخليص والتصاريح.","كم راح على المخزن: نقل وإيجار وعمال.","كم راح على الإعلانات والتصوير واشتراك المتجر.","كم يكلفكم توصيل العبوة لبيت العميل بعد حساب المرتجعات."];
+const RT={
+"سعر العبوة من المصنع بالريال":"سعر القارورة الواحدة بعد ما حوّلناه من الروبية إلى الريال.",
+"إجمالي الشراء من المصنع":"كم دفعتوا للمصنع على كل العبوات. هذا ثمن البضاعة فقط بدون شحن ولا أي مصاريف ثانية.",
+"إجمالي التكلفة لكل الكمية بعد الشحن والجمارك والتوصيل":"كل اللي صرفتوه على الكمية كاملة: ثمنها في المصنع زائد الشحن والجمارك والتخزين والتوصيل. هذا اللي طلع من جيبكم فعلاً.",
+"عدد العبوات المباعة":"كم عبوة انباعت فعلاً، حسب النسبة اللي كتبتها.",
+"المبيعات شاملة الضريبة":"كل اللي دفعه العملاء لكم، ويدخل فيه الـ15% ضريبة اللي مو لكم.",
+"ضريبة القيمة المضافة المحصّلة (تُسدَّد للهيئة وليست ربحاً)":"الـ15% اللي العميل دفعها فوق السعر. هذي أمانة عندكم تسلمونها للهيئة، فلا تحسبونها من أرباحكم.",
+"المبيعات الصافية قبل الضريبة":"المبيعات بعد ما نشيل الضريبة منها. هذا دخلكم الحقيقي من البيع.",
+"عمولة المتجر والدفع":"اللي ياخذه المتجر وبوابة الدفع من كل بيعة، يطلع من فلوسكم.",
+"تكلفة العبوات المباعة":"كم كلفتكم العبوات اللي انباعت بس، مع شحنها وجماركها وتوصيلها. اللي ما انباع ما ندخله هنا.",
+"صافي الربح على المباع":"اللي يبقى لكم بعد ما تطرحون كل المصاريف من المبيعات. هذا ربحكم الحقيقي على اللي بعتوه. الأخضر ربح، والأحمر خسارة.",
+"قيمة المخزون غير المباع بتكلفته":"العبوات اللي لسا ما انباعت، بسعر تكلفتها. فلوسكم محبوسة فيها لين تنباع.",
+"صافي النقد حتى الآن بعد دفع تكلفة كل الكمية":"كم صار عندكم كاش فعلاً بعد ما استلمتوا فلوس البيع ودفعتوا تكلفة الكمية كاملة، حتى اللي ما انباع. لو الرقم أخضر يعني رجعتوا رأس مالكم وزيادة.",
+"عائد الربح على التكلفة":"كل ريال دفعتوه كم ريال ربح طلع لكم. مثلاً 50% يعني كل 100 ريال دفعتوها طلع لها 50 ريال ربح.",
+"أقل سعر بيع شامل الضريبة تتعادلون عنده":"لو بعتوا بهذا السعر ما تربحون ولا تخسرون. أي سعر أقل منه خسارة، وأي سعر أعلى منه ربح.",
+"النقد والبنك":"الفلوس الجاهزة عندكم كاش أو في الحساب.",
+"المخزون (تكلفة المصنع والشحن والجمارك والمخزن)":"البضاعة اللي عندكم، وتُحسب بتكلفتها مو بسعر بيعها.",
+"أصول ثابتة":"أشياء تستخدمونها مدة طويلة وما هي للبيع، مثل المعدات وتصميم المتجر.",
+"إجمالي الأصول":"كل اللي تملكه الشركة: كاش وبضاعة ومعدات.",
+"مستحقات المصنع":"فلوس للمصنع لسا ما سددتوها، يعني دين على الشركة.",
+"قروض":"فلوس مقترضينها وعليكم ترجعونها.",
+"رأس المال":"فلوس الشركاء اللي حطوها في الشركة. هذي حق ملكية لهم مو دين.",
+"إجمالي الخصوم وحقوق الملكية":"من وين جت فلوس الشركة: ديون وفلوس الشركاء وأرباح. لازم يساوي إجمالي الأصول.",
+"الإيرادات (قبل الضريبة)":"فلوس البيع بدون الضريبة.",
+"تكلفة البضاعة المباعة":"كم كلفتكم العبوات اللي انباعت.",
+"مجمل الربح":"المبيعات ناقص تكلفة البضاعة فقط، قبل ما نطرح بقية المصاريف.",
+"مصاريف التسويق والمتجر":"الإعلانات والتصوير واشتراك المتجر.",
+"توصيل وعمولات الدفع للمباع":"أجرة التوصيل وعمولة المنصة والدفع على العبوات اللي انباعت.",
+"الربح قبل الزكاة والضريبة":"الربح بعد كل المصاريف، قبل ما تطلعون الزكاة والضريبة.",
+"مخصص الزكاة والضريبة":"مبلغ تحجزونه من الربح للزكاة والضريبة. المحاسب هو اللي يحدد نسبته.",
+"صافي الربح":"الربح النهائي بعد كل شي، وهو اللي يتوزع على الشركاء.",
+"المخزون المتبقي":"العبوات اللي لسا ما انباعت، بتكلفتها.",
+"مستحقات المصنع وقروض":"مجموع الديون: اللي للمصنع واللي اقترضتوه.",
+"أرباح الدفعة":"الربح اللي طلع من بيع هذي الدفعة، ويزيد حقوق الشركاء.",
+"التوازن":"فحص أن الأرقام مضبوطة: الأصول لازم تساوي الديون مع حقوق الشركاء. لو كتب غير متوازنة، يعني فيه رقم غلط."};
+const RS={
+unitCost:"كم تكلفكم العبوة الواحدة من المصنع لين توصل بيت العميل، مجموع كل المراحل.",
+priceVat:"السعر اللي تكتبه في المتجر عشان تحققون الربح اللي حددتوه. فيه الضريبة.",
+price:"نفس السعر لكن بدون الضريبة، يعني اللي يدخل لكم فعلاً.",
+fees:"اللي يروح عمولة للمنصة وبوابة الدفع من كل عبوة.",
+uProfit:"الربح اللي يبقى لكم من كل عبوة تنباع.",
+bProfit:"الربح لو انباعت الدفعة كلها.",
+upfront:"كم لازم تدفعون قبل ما تبيعون أي عبوة: المصنع والشحن والجمارك والمخزن والتسويق.",
+be:"كم عبوة لازم تبيعون عشان ترجعون كل اللي دفعتوه قبل البيع. بعدها كل عبوة تنباع ربح.",
+myProfit:"ربحك من كل عبوة بالسعر اللي كتبته.",
+myMargin:"من كل 100 ريال تبيعها، كم ريال ربح لك.",
+myVat:"السعر اللي يدفعه العميل لو بعت بهذا السعر.",
+st0:"كم كلفتكم مرحلة المصنع على الدفعة كاملة.",st1:"كم كلفكم الشحن والجمارك على الدفعة كاملة.",st2:"كم كلفكم المخزن على الدفعة كاملة.",st3:"كم كلفكم التسويق والمتجر على الدفعة كاملة.",
+st4:"كم يكلفكم التوصيل على كل عبوة، بعد ما نطرح اللي يدفعه العميل ونحسب المرتجعات.",
+psum:"مجموع حصص كل الشركاء. لازم يطلع 100%.",
+pcap:"مجموع الفلوس اللي حطها الشركاء في الشركة."};
+Object.keys(RS).forEach(id=>{const el=$(id);if(!el)return;const h=el.closest(".res")?el.closest(".res").querySelector("span"):el.closest(".big")?el.closest(".big").querySelector(".l"):el.closest(".sub-t")?el.closest(".sub-t").querySelector("span"):null;addTip(h,RS[id])});
+function save(){try{const o={};ids.forEach(k=>o[k]=$(k).value);localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function load(){try{const s=localStorage.getItem(KEY);if(!s)return;const o=JSON.parse(s);ids.forEach(k=>{if(o[k]!==undefined)$(k).value=o[k]})}catch(e){}}
+ids.forEach(k=>{["input","change"].forEach(ev=>$(k).addEventListener(ev,()=>{calc();save()}))});
+$("reset").addEventListener("click",()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
+load();calc();
+</script>
+</body>
+</html>
